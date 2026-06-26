@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-arctic-powder: #F1F6F4;
+  --color-forsythia: #FFC801;
+  --color-nocturnal-expedition: #114C5A;
+  --color-mystic-mint: #D9E8E2;
+  --color-deep-saffron: #FF9932;
+  --color-oceanic-noir: #172B36;
+  --color-oceanic-noir-dark: #0C171D;
+  --color-oceanic-noir-light: #233C4A;
+  --color-glass-bg: rgba(23, 43, 54, 0.7);
+  --color-glass-border: rgba(241, 246, 244, 0.1);
+  
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 35s linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 6s ease-in-out infinite;
+}
+
+/* Custom animations */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+/* Base custom styles */
+body {
+  overflow-x: hidden;
+  background-color: #172B36;
+  color: #F1F6F4;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C171D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233C4A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #114C5A;
+}
+
+/* Custom Focus Ring Styles (Accessibility) */
+*:focus-visible {
+  outline: 2px solid #FFC801;
+  outline-offset: 4px;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(23, 43, 54, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 246, 244, 0.08);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(35, 60, 74, 0.5);
+  border-color: rgba(255, 200, 1, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(17, 76, 90, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pure CSS Button Ripple Hover & Accent Glows */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(241, 246, 244, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease-out, height 0.4s ease-out;
+}
+
+.btn-premium:active::before {
+  width: 300%;
+  height: 300%;
+}
+
+/* Glowing Backdrops */
+.glow-spot-yellow {
+  background: radial-gradient(circle, rgba(255, 200, 1, 0.08) 0%, rgba(23, 43, 54, 0) 70%);
+}
+
+.glow-spot-saffron {
+  background: radial-gradient(circle, rgba(255, 153, 50, 0.08) 0%, rgba(23, 43, 54, 0) 70%);
+}
+
+.glow-spot-teal {
+  background: radial-gradient(circle, rgba(17, 76, 90, 0.2) 0%, rgba(23, 43, 54, 0) 70%);
+}
+
+/* Modern Card Glow Shift */
+.glow-card {
+  position: relative;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(255, 200, 1, 0.3) 0%, rgba(255, 153, 50, 0.1) 50%, rgba(17, 76, 90, 0.4) 100%);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+}
